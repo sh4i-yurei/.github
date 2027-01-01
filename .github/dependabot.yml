@@ -1,0 +1,12 @@
+# Watches the Actions that CI uses, and keeps their commits and version comments current.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # The shared labels, so Dependabot never creates its own.
+    labels: ["dependencies", "type:chore"]
+    groups:
+      actions:
+        patterns: ["*"]
